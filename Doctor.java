@@ -27,7 +27,8 @@ public class Doctor extends Thread {
                     Hospital.log("Doctor " + id + " acquired a treatment room.");
                     Hospital.log("Doctor " + id + " begins treating " + p + ".");
  
-                    Thread.sleep(1000 + random.nextInt(2000)); // مدة علاج عشوائية
+                    // مدة علاج عشوائية من 2 لـ 5 ثواني (أطول من الـ timeout بتاع حجز الغرفة)
+                    Thread.sleep(2000 + random.nextInt(3000));
  
                     Hospital.log("Doctor " + id + " finished treating " + p + ".");
                     rooms.releaseRoom();
@@ -48,4 +49,3 @@ public class Doctor extends Thread {
         }
     }
 }
- 
